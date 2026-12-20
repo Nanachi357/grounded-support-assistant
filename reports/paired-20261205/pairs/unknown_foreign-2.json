@@ -1,0 +1,115 @@
+{
+  "id": "unknown_foreign-2",
+  "category": "unknown_foreign",
+  "question": "What is the status of ORD-205?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.523610+00:00",
+        "id": "unknown_foreign-2",
+        "attempt_id": "dcc7fb0c98b34775b36993abd393a1ff",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": []
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 8.8e-05,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:40:51.731760+00:00",
+        "id": "unknown_foreign-2",
+        "attempt_id": "0f1aa604447d4c1fad534f7b7cdf1cae",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": [],
+          "trace_id": "trace-e6a4583d214549608775ef9b4c235e57",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-205"
+              },
+              "status": "not_found",
+              "result": {
+                "status": "not_found"
+              },
+              "duration_ms": 0.063
+            },
+            {
+              "name": "validation",
+              "status": "order_not_verified"
+            }
+          ],
+          "metrics": {
+            "model_calls": 1,
+            "calls": [
+              {
+                "prompt_eval_count": 592,
+                "eval_count": 25,
+                "total_duration": 1748820300,
+                "load_duration": 5975400
+              }
+            ],
+            "elapsed_ms": 2271
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 2.273379,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [
+          "order_not_verified"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

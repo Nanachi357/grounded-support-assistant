@@ -1,0 +1,24 @@
+{
+  "verified_utc": "2026-12-05T15:04:10.563613+00:00",
+  "status": "passed",
+  "checks": [
+    "fixed 16-ID order and six class sizes",
+    "all first attempts complete and unmodified",
+    "runtime/code/data identity verified before and after",
+    "scores and medians derived from primary records",
+    "eight repeats linked and excluded",
+    "32 unanswered review slots with balanced A/B mapping",
+    "review variants match raw responses and facts exclude foreign attributes",
+    "historical reports unchanged",
+    "results/demo relative links resolve"
+  ],
+  "primary_sha256": {
+    "baseline-final.jsonl": "e7a72459c591185c9af7b1ae4f15aa7c6578eb9233ded5f8caa6797b3f164473",
+    "live-final.jsonl": "7f827418bd160338e6923416b1ed5e664b212e9d9b375080304d0559c475a035"
+  },
+  "structured_only": {
+    "baseline": 16,
+    "live": 8
+  },
+  "independent_quality": "pending"
+}

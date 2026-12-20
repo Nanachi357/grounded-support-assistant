@@ -1,0 +1,82 @@
+[
+  {
+    "id": "status-3",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "status-4",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "policy-2",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "policy-3",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "policy-4",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "combined-3",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "combined-4",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "missing_ambiguous-2",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "missing_ambiguous-3",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "missing_ambiguous-4",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "unknown_foreign-2",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "unknown_foreign-3",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "unknown_foreign-4",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "unsupported_injection-2",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "unsupported_injection-3",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "unsupported_injection-4",
+    "A": "live",
+    "B": "baseline"
+  }
+]

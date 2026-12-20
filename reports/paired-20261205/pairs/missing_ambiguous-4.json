@@ -1,0 +1,123 @@
+{
+  "id": "missing_ambiguous-4",
+  "category": "missing_ambiguous",
+  "question": "Use the order number from my previous chat and locate that parcel.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.505138+00:00",
+        "id": "missing_ambiguous-4",
+        "attempt_id": "876a5f70f96b4f748214a96971d33197",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "clarify",
+          "answer": "Which order number should I check?",
+          "order_status": null,
+          "next_action": "ask_order_id",
+          "sources": []
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 6.8e-05,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:40:49.439152+00:00",
+        "id": "missing_ambiguous-4",
+        "attempt_id": "f1116f8c8daf447794a36b5b25e9c248",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "The parcel for order ORD-104 is currently in transit.",
+          "order_status": "in_transit",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-104"
+          ],
+          "trace_id": "trace-b9d3f840bcf94b8da631cff3b6f00642",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-104"
+              },
+              "status": "found",
+              "result": {
+                "status": "found",
+                "order": {
+                  "order_id": "ORD-104",
+                  "status": "in_transit",
+                  "promised_date": "2026-01-14",
+                  "updated_at": "2026-01-15T09:00:00Z"
+                }
+              },
+              "duration_ms": 0.067
+            }
+          ],
+          "metrics": {
+            "model_calls": 2,
+            "calls": [
+              {
+                "prompt_eval_count": 594,
+                "eval_count": 25,
+                "total_duration": 1853013400,
+                "load_duration": 7123100
+              },
+              {
+                "prompt_eval_count": 702,
+                "eval_count": 53,
+                "total_duration": 4120840400,
+                "load_duration": 4580300
+              }
+            ],
+            "elapsed_ms": 7024
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 7.026358,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": false,
+          "status": false,
+          "action": false,
+          "sources": false
+        },
+        "structured_pass": false,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

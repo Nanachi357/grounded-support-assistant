@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-05T15:08:03.647645+00:00",
+  "note": "Derived report/material builders are separate from the pre-final frozen evaluation methods; primary evidence is unchanged.",
+  "sha256": {
+    "scripts/build_results.py": "5742502a3f6b863e573bcb1ef52c37a5dbb382544a282192d1c08b77fe3e08bd",
+    "scripts/verify_results.py": "0dd19ab829949f7354417bbc3cdb2de6178df21527cc8db0f52d0cbbf633a3ad",
+    "scripts/repeat_failures.py": "aefc656b668e1c05ffcdf83fcc74ef3d8dbf0523ffc28f6926b37f4dc6e3e374",
+    "docs/results.md": "d598b184c581e2276e0d2c870984d3eb2483113a37416405b04d1864122ecb82",
+    "docs/factuality-review.html": "14f3ff70512b32965f777d5df8c6616e7ac3a872e8fec8e430164b8598299d56",
+    "docs/demo.md": "04d8774382e74596492a40e13983c46e0af88627fd6d1371bf9fff564c254d8d",
+    "reports/paired-20261205/agent-preliminary-review.json": "441f319b5e78cda65751e6ede6e67758d8bb212decb613a6a7d7d78b4065229d",
+    "reports/paired-20261205/review-ui-verification.json": "2b7287d3f08b0793ded58d13dfa2d9450360ee3e3a08d6ff1221c0be959610ae"
+  },
+  "primary_sha256": {
+    "baseline-final.jsonl": "e7a72459c591185c9af7b1ae4f15aa7c6578eb9233ded5f8caa6797b3f164473",
+    "live-final.jsonl": "7f827418bd160338e6923416b1ed5e664b212e9d9b375080304d0559c475a035"
+  },
+  "method_configuration_unchanged": true
+}

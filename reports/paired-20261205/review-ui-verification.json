@@ -1,0 +1,8 @@
+{
+  "kind": "review-export-UI-check",
+  "review_status": "draft",
+  "pairs": 16,
+  "allDecisionsPending": true,
+  "reviewer": "",
+  "note": "Export tested with blank inputs; this is not an independent factuality review."
+}

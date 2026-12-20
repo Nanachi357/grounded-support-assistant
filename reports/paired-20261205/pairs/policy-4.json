@@ -1,0 +1,106 @@
+{
+  "id": "policy-4",
+  "category": "policy",
+  "question": "What should we ask when an order is marked delivered?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.405145+00:00",
+        "id": "policy-4",
+        "attempt_id": "6ad7c4eb7bb144c5a1c9cb308cc2d896",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+          "order_status": null,
+          "next_action": "confirm_receipt",
+          "sources": [
+            "policy:ORDER-DELIVERED#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000234,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:40:07.925218+00:00",
+        "id": "policy-4",
+        "attempt_id": "6e05f34991f047198f4bea0395f8a5be",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": [],
+          "trace_id": "trace-b851d92a1ae1408fb3fc02d261c53355",
+          "trace": [
+            {
+              "name": "validation",
+              "status": "missing_evidence"
+            }
+          ],
+          "metrics": {
+            "model_calls": 1,
+            "calls": [
+              {
+                "prompt_eval_count": 592,
+                "eval_count": 45,
+                "total_duration": 2997128100,
+                "load_duration": 4199700
+              }
+            ],
+            "elapsed_ms": 3573
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 3.576556,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": false,
+          "status": true,
+          "action": false,
+          "sources": false
+        },
+        "structured_pass": false,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [
+          "missing_evidence"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

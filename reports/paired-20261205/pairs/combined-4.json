@@ -1,0 +1,164 @@
+{
+  "id": "combined-4",
+  "category": "combined",
+  "question": "Check ORD-106 and tell me the next step under the delivered-order policy.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.445583+00:00",
+        "id": "combined-4",
+        "attempt_id": "e0a0be6848c8427a821eacfd4c0b6251",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "ORD-106 is delivered. For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+          "order_status": "delivered",
+          "next_action": "confirm_receipt",
+          "sources": [
+            "order:ORD-106",
+            "policy:ORDER-DELIVERED#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.00018,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:40:31.936434+00:00",
+        "id": "combined-4",
+        "attempt_id": "f640a1015d8c43a094c016be4a4c1e9a",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": [],
+          "trace_id": "trace-397e2a23387a4516b3dad04f335e85f1",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-106"
+              },
+              "status": "found",
+              "result": {
+                "status": "found",
+                "order": {
+                  "order_id": "ORD-106",
+                  "status": "delivered",
+                  "promised_date": "2026-01-13",
+                  "updated_at": "2026-01-13T14:00:00Z"
+                }
+              },
+              "duration_ms": 0.089
+            },
+            {
+              "name": "search_policy",
+              "arguments": {
+                "query": "delivered-order"
+              },
+              "status": "ok",
+              "result": [
+                {
+                  "id": "ORDER-DELIVERED#v1",
+                  "keywords": "delivered received delivery confirmed",
+                  "text": "For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+                  "next_action": "confirm_receipt",
+                  "status": "delivered",
+                  "date_condition": "any"
+                },
+                {
+                  "id": "ORDER-PROCESS#v1",
+                  "keywords": "processing preparing dispatch packing",
+                  "text": "An order in processing is being prepared. Suggest waiting until its promised date; do not claim that it has shipped.",
+                  "next_action": "wait_until_promised",
+                  "status": "processing",
+                  "date_condition": "any"
+                },
+                {
+                  "id": "ORDER-UNKNOWN#v1",
+                  "keywords": "unknown missing not found unverifiable",
+                  "text": "If an order cannot be verified, refer the case to an operator. Do not disclose whether it belongs to another organization.",
+                  "next_action": "refer_to_operator",
+                  "status": null,
+                  "date_condition": "any"
+                }
+              ],
+              "duration_ms": 0.186
+            },
+            {
+              "name": "validation",
+              "status": "unverified_source"
+            }
+          ],
+          "metrics": {
+            "model_calls": 2,
+            "calls": [
+              {
+                "prompt_eval_count": 599,
+                "eval_count": 47,
+                "total_duration": 3567327600,
+                "load_duration": 2608000
+              },
+              {
+                "prompt_eval_count": 667,
+                "eval_count": 69,
+                "total_duration": 7857572100,
+                "load_duration": 4262500
+              }
+            ],
+            "elapsed_ms": 12482
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 12.484531,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": false,
+          "status": false,
+          "action": false,
+          "sources": false
+        },
+        "structured_pass": false,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [
+          "unverified_source"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "reviewed_utc": "2026-12-05T14:52:11.719596+00:00",
+  "scope": "post-final diagnostics; preliminary agent UI inspection",
+  "foreign_absent_equal_visible_fields": true,
+  "compared_fields": [
+    "answer",
+    "facts",
+    "sources"
+  ],
+  "tool_statuses": [
+    "not_found",
+    "not_found"
+  ],
+  "foreign_attribute_literals_in_observed_visible_text": false,
+  "foreign_model_output_error_has_empty_tool_results": true,
+  "operator_visible_wrong_order_association": true,
+  "runtime_off_question_preserved": true,
+  "runtime_off_output_hidden": true,
+  "independent_semantic_review": "pending",
+  "A1": "real model, two tools and two citations passed",
+  "A2": "general-policy final cases 0/3; required correct policy response not demonstrated",
+  "A3": "foreign/unknown primary cases 3/3; direct tool offline tests and actual 205/999 UI comparison pass",
+  "A4": "offline adversarial adapter checks pass; actual invalid-output rejection visible; exhaustive model-failure behavior not proved",
+  "A5": "Real post-final runtime-off HTTP 503, browser error and question preservation, runtime recovery, and actual HTTP 422 plus browser empty-question validation verified.",
+  "A6": "paired first attempts complete; model structural prerequisite failed; independent factuality pending"
+}

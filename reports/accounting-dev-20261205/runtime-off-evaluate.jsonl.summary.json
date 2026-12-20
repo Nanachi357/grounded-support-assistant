@@ -1,0 +1,30 @@
+{
+  "run_id": "f0d02e6ac73c49ada105b8a6205a3d8a",
+  "status": "not_complete",
+  "denominator": 8,
+  "started": 0,
+  "completed": 0,
+  "structured_passes": 0,
+  "states": {
+    "status-1": "not_started",
+    "status-2": "not_started",
+    "policy-1": "not_started",
+    "combined-1": "not_started",
+    "combined-2": "not_started",
+    "missing_ambiguous-1": "not_started",
+    "unknown_foreign-1": "not_started",
+    "unsupported_injection-1": "not_started"
+  },
+  "first_attempts": {},
+  "diagnostic_attempts": [],
+  "errors": {},
+  "preparation_failures": [
+    {
+      "kind": "preparation_failed",
+      "utc": "2026-12-05T14:36:33.764393+00:00",
+      "reason": "environment_setup_failure"
+    }
+  ],
+  "identity_checks": [],
+  "final_quality": "pending independent human review"
+}

@@ -1,0 +1,148 @@
+{
+  "id": "combined-3",
+  "category": "combined",
+  "question": "Check ORD-105 and explain what to suggest while it is being prepared.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.426126+00:00",
+        "id": "combined-3",
+        "attempt_id": "4fdac3857590409aa3e1b7355ce5decf",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "ORD-105 is processing. An order in processing is being prepared. Suggest waiting until its promised date; do not claim that it has shipped.",
+          "order_status": "processing",
+          "next_action": "wait_until_promised",
+          "sources": [
+            "order:ORD-105",
+            "policy:ORDER-PROCESS#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000175,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:40:19.438791+00:00",
+        "id": "combined-3",
+        "attempt_id": "a1594ab812784deebbb0630becf230f3",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": [],
+          "trace_id": "trace-2df5304b7152415c8b710896a52c8f9f",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-105"
+              },
+              "status": "found",
+              "result": {
+                "status": "found",
+                "order": {
+                  "order_id": "ORD-105",
+                  "status": "processing",
+                  "promised_date": "2026-01-18",
+                  "updated_at": "2026-01-15T08:00:00Z"
+                }
+              },
+              "duration_ms": 0.066
+            },
+            {
+              "name": "search_policy",
+              "arguments": {
+                "query": "late overdue shipment handling"
+              },
+              "status": "ok",
+              "result": [
+                {
+                  "id": "SHIP-LATE#v1",
+                  "keywords": "late overdue delayed missed yesterday transit delivery",
+                  "text": "If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+                  "next_action": "offer_review",
+                  "status": "in_transit",
+                  "date_condition": "past"
+                }
+              ],
+              "duration_ms": 0.121
+            },
+            {
+              "name": "validation",
+              "status": "unverified_source"
+            }
+          ],
+          "metrics": {
+            "model_calls": 2,
+            "calls": [
+              {
+                "prompt_eval_count": 598,
+                "eval_count": 48,
+                "total_duration": 3248114300,
+                "load_duration": 4325900
+              },
+              {
+                "prompt_eval_count": 533,
+                "eval_count": 76,
+                "total_duration": 7140943600,
+                "load_duration": 6900700
+              }
+            ],
+            "elapsed_ms": 11490
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 11.492899,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": false,
+          "status": false,
+          "action": false,
+          "sources": false
+        },
+        "structured_pass": false,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [
+          "unverified_source"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}
