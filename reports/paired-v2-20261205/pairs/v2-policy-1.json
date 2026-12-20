@@ -1,0 +1,147 @@
+{
+  "id": "v2-policy-1",
+  "category": "policy",
+  "question": "For a parcel already in transit with time left before the promised day, what is the policy next step?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.791596+00:00",
+        "id": "v2-policy-1",
+        "attempt_id": "bafb596267f8456a8c803af00eb10ab2",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "For an in-transit order whose promised date has not passed, suggest checking its current tracking information. Do not promise an arrival time.",
+          "order_status": null,
+          "next_action": "check_tracking",
+          "sources": [
+            "policy:SHIP-TRACK#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000385,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:23:26.750913+00:00",
+        "id": "v2-policy-1",
+        "attempt_id": "f2d9b3032fd8439e9a68513478defb1f",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "For a parcel in transit with time left before the promised day, the policy next step is to check the current tracking information.",
+          "order_status": null,
+          "next_action": "check_tracking",
+          "sources": [
+            "policy:SHIP-TRACK#v1"
+          ],
+          "trace_id": "trace-195611d03a584b60b8034de8b05f3f1b",
+          "trace": [
+            {
+              "name": "planning",
+              "status": "request_scope_selected",
+              "request_scope": "general_policy",
+              "action": "search_policy"
+            },
+            {
+              "name": "search_policy",
+              "arguments": {
+                "query": "transit parcel with time left before promised day policy next step"
+              },
+              "status": "ok",
+              "result": [
+                {
+                  "id": "SHIP-TRACK#v1",
+                  "keywords": "tracking transit upcoming future on time",
+                  "text": "For an in-transit order whose promised date has not passed, suggest checking its current tracking information. Do not promise an arrival time.",
+                  "next_action": "check_tracking",
+                  "status": "in_transit",
+                  "date_condition": "not_past"
+                },
+                {
+                  "id": "ORDER-DELIVERED#v1",
+                  "keywords": "delivered received delivery confirmed",
+                  "text": "For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+                  "next_action": "confirm_receipt",
+                  "status": "delivered",
+                  "date_condition": "any"
+                },
+                {
+                  "id": "SHIP-LATE#v1",
+                  "keywords": "late overdue delayed missed yesterday transit delivery",
+                  "text": "If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+                  "next_action": "offer_review",
+                  "status": "in_transit",
+                  "date_condition": "past"
+                }
+              ],
+              "duration_ms": 0.212,
+              "selection": "structured_tool_plan"
+            }
+          ],
+          "metrics": {
+            "model_calls": 2,
+            "calls": [
+              {
+                "prompt_eval_count": 249,
+                "eval_count": 45,
+                "total_duration": 2983685500,
+                "load_duration": 3742000
+              },
+              {
+                "prompt_eval_count": 818,
+                "eval_count": 63,
+                "total_duration": 7306830200,
+                "load_duration": 3990900
+              }
+            ],
+            "elapsed_ms": 11369
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 11.371968,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

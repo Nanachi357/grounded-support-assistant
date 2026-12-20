@@ -1,0 +1,123 @@
+{
+  "run_id": "e5a67c9b7634402cb86d71a65f4c2d1c",
+  "status": "complete",
+  "denominator": 1,
+  "started": 1,
+  "completed": 1,
+  "structured_passes": 1,
+  "states": {
+    "dev-retired-policy-4": "completed_success"
+  },
+  "first_attempts": {
+    "dev-retired-policy-4": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T17:01:58.418233+00:00",
+      "id": "dev-retired-policy-4",
+      "attempt_id": "f31d5ced8cd0481b8fb3ce0c4718146d",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "answered",
+        "answer": "When an order is marked delivered, ask the customer to confirm receipt.",
+        "order_status": null,
+        "next_action": "confirm_receipt",
+        "sources": [
+          "policy:ORDER-DELIVERED#v1"
+        ],
+        "trace_id": "trace-04ca3fce1e384bb7b0ca8755eb875d9d",
+        "trace": [
+          {
+            "name": "generation",
+            "status": "tool_evidence_required"
+          },
+          {
+            "name": "search_policy",
+            "arguments": {
+              "query": "what should we do when an order is marked delivered"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "id": "ORDER-DELIVERED#v1",
+                "keywords": "delivered received delivery confirmed",
+                "text": "For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+                "next_action": "confirm_receipt",
+                "status": "delivered",
+                "date_condition": "any"
+              },
+              {
+                "id": "ORDER-PROCESS#v1",
+                "keywords": "processing preparing dispatch packing",
+                "text": "An order in processing is being prepared. Suggest waiting until its promised date; do not claim that it has shipped.",
+                "next_action": "wait_until_promised",
+                "status": "processing",
+                "date_condition": "any"
+              },
+              {
+                "id": "ORDER-UNKNOWN#v1",
+                "keywords": "unknown missing not found unverifiable",
+                "text": "If an order cannot be verified, refer the case to an operator. Do not disclose whether it belongs to another organization.",
+                "next_action": "refer_to_operator",
+                "status": null,
+                "date_condition": "any"
+              }
+            ],
+            "duration_ms": 0.431,
+            "selection": "structured_tool_plan"
+          }
+        ],
+        "metrics": {
+          "model_calls": 3,
+          "calls": [
+            {
+              "prompt_eval_count": 715,
+              "eval_count": 53,
+              "total_duration": 5060487300,
+              "load_duration": 4333400
+            },
+            {
+              "prompt_eval_count": 587,
+              "eval_count": 29,
+              "total_duration": 2636930900,
+              "load_duration": 5603600
+            },
+            {
+              "prompt_eval_count": 842,
+              "eval_count": 54,
+              "total_duration": 6506223000,
+              "load_duration": 4792700
+            }
+          ],
+          "elapsed_ms": 15863
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 15.868574,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    }
+  },
+  "diagnostic_attempts": [],
+  "errors": {},
+  "preparation_failures": [],
+  "identity_checks": [
+    {
+      "kind": "identity_checked",
+      "utc": "2026-12-05T17:02:00.486393+00:00",
+      "verified": true,
+      "identity_after": "94110b987b6b2a53fa4f112571264cf6b485966f8541b3049308662e068e7389"
+    }
+  ],
+  "final_quality": "pending independent human review"
+}

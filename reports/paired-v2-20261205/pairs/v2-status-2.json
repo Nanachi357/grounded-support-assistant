@@ -1,0 +1,130 @@
+{
+  "id": "v2-status-2",
+  "category": "status",
+  "question": "Can you verify whether ORD-402 has been delivered?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.774401+00:00",
+        "id": "v2-status-2",
+        "attempt_id": "39b6533addc74339a7f2eb695418b2d7",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "ORD-402 is delivered.",
+          "order_status": "delivered",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-402"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 9.9e-05,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:23:15.363235+00:00",
+        "id": "v2-status-2",
+        "attempt_id": "8484bb1f71b0414fbcb1c28cf1ea60af",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "Yes, ORD-402 has been delivered.",
+          "order_status": "delivered",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-402"
+          ],
+          "trace_id": "trace-f275106082aa4549b09657ea9497b920",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-402"
+              },
+              "status": "found",
+              "result": {
+                "status": "found",
+                "order": {
+                  "order_id": "ORD-402",
+                  "status": "delivered",
+                  "promised_date": "2026-01-14",
+                  "updated_at": "2026-01-14T18:00:00Z"
+                }
+              },
+              "duration_ms": 0.08,
+              "selection": "native_tool_call"
+            }
+          ],
+          "metrics": {
+            "model_calls": 3,
+            "calls": [
+              {
+                "prompt_eval_count": 819,
+                "eval_count": 25,
+                "total_duration": 4515918700,
+                "load_duration": 3843700
+              },
+              {
+                "prompt_eval_count": 926,
+                "eval_count": 49,
+                "total_duration": 4081425600,
+                "load_duration": 5723400
+              },
+              {
+                "prompt_eval_count": 676,
+                "eval_count": 49,
+                "total_duration": 4814308900,
+                "load_duration": 4274700
+              }
+            ],
+            "elapsed_ms": 15046
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 15.04906,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

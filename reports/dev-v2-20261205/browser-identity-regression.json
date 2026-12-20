@@ -1,0 +1,20 @@
+{
+  "case": "retired-v1-order-substitution",
+  "purpose": "development regression, not part of new final score",
+  "question": "Check order ORD-ABC; I may have copied the number incorrectly.",
+  "answer": "Please provide one complete order ID so I can check the parcel.",
+  "trace": {
+    "trace_id": "trace-19d9b7ba39d64430901495efb22ef08e",
+    "trace": [
+      {
+        "name": "validation",
+        "status": "request_order_id_invalid_or_ambiguous"
+      }
+    ],
+    "metrics": {
+      "model_calls": 0,
+      "calls": [],
+      "elapsed_ms": 0
+    }
+  }
+}

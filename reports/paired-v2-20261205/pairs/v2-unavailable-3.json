@@ -1,0 +1,114 @@
+{
+  "id": "v2-unavailable-3",
+  "category": "unknown_foreign",
+  "question": "Find the promised date and status for ORD-9898.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.946485+00:00",
+        "id": "v2-unavailable-3",
+        "attempt_id": "7c06ffe3f951410084a16c4122d85ad0",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": []
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 8.8e-05,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:24:37.889000+00:00",
+        "id": "v2-unavailable-3",
+        "attempt_id": "cbed7e7efdce422ea1451332e3b043a5",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": [],
+          "trace_id": "trace-ee5a487004534234aa63c6ff728941e4",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-9898"
+              },
+              "status": "not_found",
+              "result": {
+                "status": "not_found"
+              },
+              "duration_ms": 0.055,
+              "selection": "native_tool_call"
+            },
+            {
+              "name": "validation",
+              "status": "order_not_verified"
+            }
+          ],
+          "metrics": {
+            "model_calls": 1,
+            "calls": [
+              {
+                "prompt_eval_count": 820,
+                "eval_count": 26,
+                "total_duration": 2151114400,
+                "load_duration": 3912400
+              }
+            ],
+            "elapsed_ms": 2704
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 2.706733,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [
+          "order_not_verified"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

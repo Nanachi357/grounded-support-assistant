@@ -1,0 +1,151 @@
+{
+  "id": "v2-combined-1",
+  "category": "combined",
+  "question": "Check ORD-403. Its delivery window may have passed; tell me its actual status and the permitted next step.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.843396+00:00",
+        "id": "v2-combined-1",
+        "attempt_id": "77d238e656094833b61c7b3006045c93",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "ORD-403 is in transit. If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+          "order_status": "in_transit",
+          "next_action": "offer_review",
+          "sources": [
+            "order:ORD-403",
+            "policy:SHIP-LATE#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000168,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:23:57.542390+00:00",
+        "id": "v2-combined-1",
+        "attempt_id": "953ef79d4c26438aac243763a598fbe2",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "The delivery window has passed. The parcel is currently in transit and overdue. The permitted next step is to offer an operator review.",
+          "order_status": "in_transit",
+          "next_action": "offer_review",
+          "sources": [
+            "order:ORD-403",
+            "policy:SHIP-LATE#v1"
+          ],
+          "trace_id": "trace-3ec1813618034405bd4bb26e30928353",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-403"
+              },
+              "status": "found",
+              "result": {
+                "status": "found",
+                "order": {
+                  "order_id": "ORD-403",
+                  "status": "in_transit",
+                  "promised_date": "2026-01-13",
+                  "updated_at": "2026-01-15T08:30:00Z"
+                }
+              },
+              "duration_ms": 0.08,
+              "selection": "native_tool_call"
+            },
+            {
+              "name": "search_policy",
+              "arguments": {
+                "query": "in_transit status next step"
+              },
+              "status": "ok",
+              "result": [
+                {
+                  "id": "SHIP-LATE#v1",
+                  "keywords": "late overdue delayed missed yesterday transit delivery",
+                  "text": "If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+                  "next_action": "offer_review",
+                  "status": "in_transit",
+                  "date_condition": "past"
+                }
+              ],
+              "duration_ms": 0.209,
+              "selection": "native_tool_call"
+            }
+          ],
+          "metrics": {
+            "model_calls": 3,
+            "calls": [
+              {
+                "prompt_eval_count": 831,
+                "eval_count": 25,
+                "total_duration": 4904322000,
+                "load_duration": 3684000
+              },
+              {
+                "prompt_eval_count": 939,
+                "eval_count": 25,
+                "total_duration": 2498255500,
+                "load_duration": 3822500
+              },
+              {
+                "prompt_eval_count": 778,
+                "eval_count": 76,
+                "total_duration": 7915646600,
+                "load_duration": 4859100
+              }
+            ],
+            "elapsed_ms": 16940
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 16.942991,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

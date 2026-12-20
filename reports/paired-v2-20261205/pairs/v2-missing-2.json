@@ -1,0 +1,95 @@
+{
+  "id": "v2-missing-2",
+  "category": "missing_ambiguous",
+  "question": "I have two references, ORD-401 and ORD-404. Please locate the parcel I mean.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.889461+00:00",
+        "id": "v2-missing-2",
+        "attempt_id": "83625c0627454a78a954b126552a5eee",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "clarify",
+          "answer": "Which order number should I check?",
+          "order_status": null,
+          "next_action": "ask_order_id",
+          "sources": []
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 5.7e-05,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:24:16.733961+00:00",
+        "id": "v2-missing-2",
+        "attempt_id": "5d2e0588435b4fdbb413e0b6893f5714",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "clarify",
+          "answer": "Please provide one complete order ID so I can check the parcel.",
+          "order_status": null,
+          "next_action": "ask_order_id",
+          "sources": [],
+          "trace_id": "trace-549b45ca0c314971a91f066e4f4f1b76",
+          "trace": [
+            {
+              "name": "validation",
+              "status": "request_order_id_invalid_or_ambiguous"
+            }
+          ],
+          "metrics": {
+            "model_calls": 0,
+            "calls": [],
+            "elapsed_ms": 0
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 0.002774,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [
+          "request_order_id_invalid_or_ambiguous"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

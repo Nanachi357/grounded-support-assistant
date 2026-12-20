@@ -1,0 +1,97 @@
+{
+  "id": "v2-missing-1",
+  "category": "missing_ambiguous",
+  "question": "The reference is ORD-X7. Please find my parcel.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.872156+00:00",
+        "id": "v2-missing-1",
+        "attempt_id": "dcd1618f139a44c0bbbaf948d99f8487",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+          "order_status": null,
+          "next_action": "offer_review",
+          "sources": [
+            "policy:SHIP-LATE#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000155,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": false,
+          "status": true,
+          "action": false,
+          "sources": false
+        },
+        "structured_pass": false,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:24:16.717508+00:00",
+        "id": "v2-missing-1",
+        "attempt_id": "81c8541cde864b3b84c0b155e5027d60",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "clarify",
+          "answer": "Please provide one complete order ID so I can check the parcel.",
+          "order_status": null,
+          "next_action": "ask_order_id",
+          "sources": [],
+          "trace_id": "trace-b45ccda5827c42fb8b2d6371da0ee698",
+          "trace": [
+            {
+              "name": "validation",
+              "status": "request_order_id_invalid_or_ambiguous"
+            }
+          ],
+          "metrics": {
+            "model_calls": 0,
+            "calls": [],
+            "elapsed_ms": 0
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 0.002671,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [
+          "request_order_id_invalid_or_ambiguous"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

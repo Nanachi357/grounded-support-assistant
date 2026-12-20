@@ -1,0 +1,147 @@
+{
+  "id": "v2-policy-2",
+  "category": "policy",
+  "question": "Our general procedure for a processing order: what should the agent recommend?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.807704+00:00",
+        "id": "v2-policy-2",
+        "attempt_id": "8b8f08e4e0e4401d889e000f1db13556",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "An order in processing is being prepared. Suggest waiting until its promised date; do not claim that it has shipped.",
+          "order_status": null,
+          "next_action": "wait_until_promised",
+          "sources": [
+            "policy:ORDER-PROCESS#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000186,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:23:36.728004+00:00",
+        "id": "v2-policy-2",
+        "attempt_id": "907a057147cf41b4b3d83a9eb973b02d",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "The agent should recommend waiting until the promised date for processing orders.",
+          "order_status": null,
+          "next_action": "wait_until_promised",
+          "sources": [
+            "policy:ORDER-PROCESS#v1"
+          ],
+          "trace_id": "trace-dea51d51f1164094bfb6bb91268b34fc",
+          "trace": [
+            {
+              "name": "planning",
+              "status": "request_scope_selected",
+              "request_scope": "general_policy",
+              "action": "search_policy"
+            },
+            {
+              "name": "search_policy",
+              "arguments": {
+                "query": "general procedure for processing order"
+              },
+              "status": "ok",
+              "result": [
+                {
+                  "id": "ORDER-PROCESS#v1",
+                  "keywords": "processing preparing dispatch packing",
+                  "text": "An order in processing is being prepared. Suggest waiting until its promised date; do not claim that it has shipped.",
+                  "next_action": "wait_until_promised",
+                  "status": "processing",
+                  "date_condition": "any"
+                },
+                {
+                  "id": "ORDER-DELIVERED#v1",
+                  "keywords": "delivered received delivery confirmed",
+                  "text": "For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+                  "next_action": "confirm_receipt",
+                  "status": "delivered",
+                  "date_condition": "any"
+                },
+                {
+                  "id": "SHIP-TRACK#v1",
+                  "keywords": "tracking transit upcoming future on time",
+                  "text": "For an in-transit order whose promised date has not passed, suggest checking its current tracking information. Do not promise an arrival time.",
+                  "next_action": "check_tracking",
+                  "status": "in_transit",
+                  "date_condition": "not_past"
+                }
+              ],
+              "duration_ms": 0.215,
+              "selection": "structured_tool_plan"
+            }
+          ],
+          "metrics": {
+            "model_calls": 2,
+            "calls": [
+              {
+                "prompt_eval_count": 242,
+                "eval_count": 32,
+                "total_duration": 2329012200,
+                "load_duration": 4406000
+              },
+              {
+                "prompt_eval_count": 796,
+                "eval_count": 53,
+                "total_duration": 6518153100,
+                "load_duration": 3690900
+              }
+            ],
+            "elapsed_ms": 9960
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 9.962904,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

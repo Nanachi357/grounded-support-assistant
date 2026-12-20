@@ -1,0 +1,122 @@
+{
+  "run_id": "fae9e02b0d9f416ebd907f994b0fc053",
+  "status": "complete",
+  "denominator": 1,
+  "started": 1,
+  "completed": 1,
+  "structured_passes": 1,
+  "states": {
+    "combined-1": "completed_success"
+  },
+  "first_attempts": {
+    "combined-1": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T17:22:36.731670+00:00",
+      "id": "combined-1",
+      "attempt_id": "48174a6cdd0141d2892994913ff1665d",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "answered",
+        "answer": "The order is in transit and past its promised delivery date. You can offer an operator review.",
+        "order_status": "in_transit",
+        "next_action": "offer_review",
+        "sources": [
+          "order:ORD-104",
+          "policy:SHIP-LATE#v1"
+        ],
+        "trace_id": "trace-80007ec879aa4bd5815beec931bc4b8d",
+        "trace": [
+          {
+            "name": "get_order",
+            "arguments": {
+              "order_id": "ORD-104"
+            },
+            "status": "found",
+            "result": {
+              "status": "found",
+              "order": {
+                "order_id": "ORD-104",
+                "status": "in_transit",
+                "promised_date": "2026-01-14",
+                "updated_at": "2026-01-15T09:00:00Z"
+              }
+            },
+            "duration_ms": 0.079,
+            "selection": "native_tool_call"
+          },
+          {
+            "name": "search_policy",
+            "arguments": {
+              "query": "in_transit status guidance"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "id": "SHIP-LATE#v1",
+                "keywords": "late overdue delayed missed yesterday transit delivery",
+                "text": "If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+                "next_action": "offer_review",
+                "status": "in_transit",
+                "date_condition": "past"
+              }
+            ],
+            "duration_ms": 0.212,
+            "selection": "native_tool_call"
+          }
+        ],
+        "metrics": {
+          "model_calls": 3,
+          "calls": [
+            {
+              "prompt_eval_count": 826,
+              "eval_count": 25,
+              "total_duration": 1949343300,
+              "load_duration": 6087900
+            },
+            {
+              "prompt_eval_count": 934,
+              "eval_count": 24,
+              "total_duration": 2359301500,
+              "load_duration": 3732100
+            },
+            {
+              "prompt_eval_count": 772,
+              "eval_count": 69,
+              "total_duration": 6866641100,
+              "load_duration": 3695000
+            }
+          ],
+          "elapsed_ms": 12788
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 12.791116,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    }
+  },
+  "diagnostic_attempts": [],
+  "errors": {},
+  "preparation_failures": [],
+  "identity_checks": [
+    {
+      "kind": "identity_checked",
+      "utc": "2026-12-05T17:22:38.797388+00:00",
+      "verified": true,
+      "identity_after": "af03cc461fe2a278fe4a63693daeb2ddc9885e93d17478c513906690f42eb2a5"
+    }
+  ],
+  "final_quality": "pending independent human review"
+}

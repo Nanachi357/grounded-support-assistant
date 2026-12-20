@@ -1,0 +1,74 @@
+{
+  "answer": "The parcel is in transit with a promised date of 2026-01-17, which is future relative to the demo time. Suggest checking the current tracking information.",
+  "details": {
+    "metrics": {
+      "calls": [
+        {
+          "eval_count": 25,
+          "load_duration": 3748500,
+          "prompt_eval_count": 823,
+          "total_duration": 1984311300
+        },
+        {
+          "eval_count": 26,
+          "load_duration": 3870100,
+          "prompt_eval_count": 931,
+          "total_duration": 2616359500
+        },
+        {
+          "eval_count": 89,
+          "load_duration": 4924600,
+          "prompt_eval_count": 769,
+          "total_duration": 8083007800
+        }
+      ],
+      "elapsed_ms": 14269,
+      "model_calls": 3
+    },
+    "trace": [
+      {
+        "arguments": {
+          "order_id": "ORD-311"
+        },
+        "duration_ms": 0.089,
+        "name": "get_order",
+        "result": {
+          "order": {
+            "order_id": "ORD-311",
+            "promised_date": "2026-01-17",
+            "status": "in_transit",
+            "updated_at": "2026-01-15T08:00:00Z"
+          },
+          "status": "found"
+        },
+        "selection": "native_tool_call",
+        "status": "found"
+      },
+      {
+        "arguments": {
+          "query": "in_transit promised date late overdue"
+        },
+        "duration_ms": 0.246,
+        "name": "search_policy",
+        "result": [
+          {
+            "date_condition": "not_past",
+            "id": "SHIP-TRACK#v1",
+            "keywords": "tracking transit upcoming future on time",
+            "next_action": "check_tracking",
+            "status": "in_transit",
+            "text": "For an in-transit order whose promised date has not passed, suggest checking its current tracking information. Do not promise an arrival time."
+          }
+        ],
+        "selection": "native_tool_call",
+        "status": "ok"
+      }
+    ],
+    "trace_id": "trace-663375291a494000861d72b119d6fed1"
+  },
+  "question": "Look up ORD-311 and suggest the next step using its promised date.",
+  "sources": [
+    "order:ORD-311",
+    "policy:SHIP-TRACK#v1"
+  ]
+}

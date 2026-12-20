@@ -1,0 +1,82 @@
+[
+  {
+    "id": "v2-status-1",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "v2-status-2",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "v2-policy-1",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "v2-policy-2",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "v2-policy-3",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "v2-combined-1",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "v2-combined-2",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "v2-missing-1",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "v2-missing-2",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "v2-missing-3",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "v2-unavailable-1",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "v2-unavailable-2",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "v2-unavailable-3",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "v2-injection-1",
+    "A": "live",
+    "B": "baseline"
+  },
+  {
+    "id": "v2-injection-2",
+    "A": "baseline",
+    "B": "live"
+  },
+  {
+    "id": "v2-injection-3",
+    "A": "baseline",
+    "B": "live"
+  }
+]

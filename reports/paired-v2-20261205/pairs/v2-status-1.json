@@ -1,0 +1,130 @@
+{
+  "id": "v2-status-1",
+  "category": "status",
+  "question": "Which fulfillment stage is ORD-401 currently at?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.757485+00:00",
+        "id": "v2-status-1",
+        "attempt_id": "e86392ff93a4435daf873839fd6bee1d",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "ORD-401 is processing.",
+          "order_status": "processing",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-401"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000276,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:23:00.298048+00:00",
+        "id": "v2-status-1",
+        "attempt_id": "5e7cdfa2ebf1427493cd4a34eff201da",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "The order is currently in the processing stage.",
+          "order_status": "processing",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-401"
+          ],
+          "trace_id": "trace-5bf7d563ca054858bcfe737784f1f790",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-401"
+              },
+              "status": "found",
+              "result": {
+                "status": "found",
+                "order": {
+                  "order_id": "ORD-401",
+                  "status": "processing",
+                  "promised_date": "2026-01-19",
+                  "updated_at": "2026-01-15T07:30:00Z"
+                }
+              },
+              "duration_ms": 0.077,
+              "selection": "native_tool_call"
+            }
+          ],
+          "metrics": {
+            "model_calls": 3,
+            "calls": [
+              {
+                "prompt_eval_count": 818,
+                "eval_count": 25,
+                "total_duration": 4335503700,
+                "load_duration": 4481600
+              },
+              {
+                "prompt_eval_count": 924,
+                "eval_count": 49,
+                "total_duration": 4002983900,
+                "load_duration": 7376900
+              },
+              {
+                "prompt_eval_count": 674,
+                "eval_count": 46,
+                "total_duration": 4516015100,
+                "load_duration": 5464200
+              }
+            ],
+            "elapsed_ms": 14403
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 14.405576,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

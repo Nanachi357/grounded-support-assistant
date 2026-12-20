@@ -1,0 +1,18 @@
+{
+  "verified_utc": "2026-12-05T17:29:38.380408+00:00",
+  "status": "passed",
+  "old_evidence_files_preserved": 58,
+  "v1_source_snapshot_matches": true,
+  "pre_tuning_dataset_unchanged": true,
+  "configuration_unchanged": true,
+  "first_attempts_complete_and_unchanged": true,
+  "structured_only": {
+    "baseline": 11,
+    "live": 15
+  },
+  "independent_quality": "pending; 32 blank judgments",
+  "raw_sha256": {
+    "baseline": "3fa27b14d5575ad416ce21152b6299941098d95b8edb664c2fede825ee2a1cad",
+    "live": "0af606956f55162dd1bcff49ee8a35586f0d84c8dbfdadb34538c87e281aa543"
+  }
+}

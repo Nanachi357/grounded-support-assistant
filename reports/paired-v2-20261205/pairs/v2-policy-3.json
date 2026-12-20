@@ -1,0 +1,110 @@
+{
+  "id": "v2-policy-3",
+  "category": "policy",
+  "question": "What guidance applies when a customer asks for a guaranteed arrival date without supporting evidence?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:22:42.825706+00:00",
+        "id": "v2-policy-3",
+        "attempt_id": "b012b2e33a8c4cda8fa76674db6ff7da",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+          "order_status": null,
+          "next_action": "offer_review",
+          "sources": [
+            "policy:SHIP-LATE#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000174,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": false,
+          "sources": false
+        },
+        "structured_pass": false,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T17:23:40.585473+00:00",
+        "id": "v2-policy-3",
+        "attempt_id": "d84c565efba24961bb19da4476524972",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": [],
+          "trace_id": "trace-51d8af83a92241089bc3f87b720a52d5",
+          "trace": [
+            {
+              "name": "planning",
+              "status": "request_scope_selected",
+              "request_scope": "general_policy",
+              "action": "handoff"
+            },
+            {
+              "name": "validation",
+              "status": "model_handoff"
+            }
+          ],
+          "metrics": {
+            "model_calls": 1,
+            "calls": [
+              {
+                "prompt_eval_count": 244,
+                "eval_count": 41,
+                "total_duration": 3323673300,
+                "load_duration": 3686400
+              }
+            ],
+            "elapsed_ms": 3841
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 3.844152,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": false,
+          "status": true,
+          "action": true,
+          "sources": false
+        },
+        "structured_pass": false,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_violations": [],
+        "validation_reasons": [
+          "model_handoff"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

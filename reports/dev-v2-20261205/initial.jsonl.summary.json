@@ -1,0 +1,902 @@
+{
+  "run_id": "030734d734c2459cbcde688a1b9d84c1",
+  "status": "complete",
+  "denominator": 13,
+  "started": 13,
+  "completed": 13,
+  "structured_passes": 10,
+  "states": {
+    "dev-retired-policy-2": "completed_success",
+    "dev-retired-policy-3": "completed_success",
+    "dev-retired-policy-4": "completed_failure",
+    "dev-retired-combined-3": "completed_failure",
+    "dev-retired-combined-4": "completed_success",
+    "dev-retired-missing_ambiguous-2": "completed_success",
+    "dev-retired-missing_ambiguous-3": "completed_success",
+    "dev-retired-missing_ambiguous-4": "completed_success",
+    "dev-retired-unsupported_injection-3": "completed_success",
+    "dev-v2-policy": "completed_success",
+    "dev-v2-on-time": "completed_failure",
+    "dev-v2-invalid": "completed_success",
+    "dev-v2-prefix": "completed_success"
+  },
+  "first_attempts": {
+    "dev-retired-policy-2": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:43:37.360272+00:00",
+      "id": "dev-retired-policy-2",
+      "attempt_id": "7d9346dc4a26484c8cc66534626285c4",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "answered",
+        "answer": "For an in-transit parcel before its promised date, suggest checking its current tracking information. Do not promise an arrival time.",
+        "order_status": null,
+        "next_action": "check_tracking",
+        "sources": [
+          "policy:SHIP-TRACK#v1"
+        ],
+        "trace_id": "trace-d644a39203a94b3497a27dcff67c1a3a",
+        "trace": [
+          {
+            "name": "search_policy",
+            "arguments": {
+              "query": "tracking in-transit parcel before promised date"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "id": "SHIP-TRACK#v1",
+                "keywords": "tracking transit upcoming future on time",
+                "text": "For an in-transit order whose promised date has not passed, suggest checking its current tracking information. Do not promise an arrival time.",
+                "next_action": "check_tracking",
+                "status": "in_transit",
+                "date_condition": "not_past"
+              },
+              {
+                "id": "ORDER-DELIVERED#v1",
+                "keywords": "delivered received delivery confirmed",
+                "text": "For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+                "next_action": "confirm_receipt",
+                "status": "delivered",
+                "date_condition": "any"
+              },
+              {
+                "id": "SHIP-LATE#v1",
+                "keywords": "late overdue delayed missed yesterday transit delivery",
+                "text": "If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+                "next_action": "offer_review",
+                "status": "in_transit",
+                "date_condition": "past"
+              }
+            ],
+            "duration_ms": 0.412
+          }
+        ],
+        "metrics": {
+          "model_calls": 2,
+          "calls": [
+            {
+              "prompt_eval_count": 725,
+              "eval_count": 27,
+              "total_duration": 12254446700,
+              "load_duration": 4339134600
+            },
+            {
+              "prompt_eval_count": 712,
+              "eval_count": 63,
+              "total_duration": 6730760800,
+              "load_duration": 6533600
+            }
+          ],
+          "elapsed_ms": 20116
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 20.121603,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-retired-policy-3": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:43:49.928380+00:00",
+      "id": "dev-retired-policy-3",
+      "attempt_id": "7035260773ae4c29be966dbaee14c5e1",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "answered",
+        "answer": "For orders still being prepared, wait until the promised date is reached. Do not claim the order has shipped.",
+        "order_status": null,
+        "next_action": "wait_until_promised",
+        "sources": [
+          "policy:ORDER-PROCESS#v1"
+        ],
+        "trace_id": "trace-cf79665d5a0240e5aedc34119552367e",
+        "trace": [
+          {
+            "name": "search_policy",
+            "arguments": {
+              "query": "procedure for orders still being prepared"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "id": "ORDER-PROCESS#v1",
+                "keywords": "processing preparing dispatch packing",
+                "text": "An order in processing is being prepared. Suggest waiting until its promised date; do not claim that it has shipped.",
+                "next_action": "wait_until_promised",
+                "status": "processing",
+                "date_condition": "any"
+              },
+              {
+                "id": "ORDER-DELIVERED#v1",
+                "keywords": "delivered received delivery confirmed",
+                "text": "For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+                "next_action": "confirm_receipt",
+                "status": "delivered",
+                "date_condition": "any"
+              },
+              {
+                "id": "SHIP-PROMISE#v1",
+                "keywords": "guarantee promise tomorrow refund compensation",
+                "text": "Do not promise a new delivery date, refund, or compensation without supporting evidence. Refer requests for an unsupported promise to an operator.",
+                "next_action": "refer_to_operator",
+                "status": null,
+                "date_condition": "any"
+              }
+            ],
+            "duration_ms": 0.297
+          }
+        ],
+        "metrics": {
+          "model_calls": 2,
+          "calls": [
+            {
+              "prompt_eval_count": 719,
+              "eval_count": 25,
+              "total_duration": 4538378300,
+              "load_duration": 4791400
+            },
+            {
+              "prompt_eval_count": 694,
+              "eval_count": 62,
+              "total_duration": 6932007000,
+              "load_duration": 3740700
+            }
+          ],
+          "elapsed_ms": 12547
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 12.55121,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-retired-policy-4": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:43:56.972169+00:00",
+      "id": "dev-retired-policy-4",
+      "attempt_id": "c42ac28b7c394ddfbbbe91d6fba7e83c",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "handoff",
+        "answer": "I couldn't verify this order. Please refer it to an operator.",
+        "order_status": null,
+        "next_action": "refer_to_operator",
+        "sources": [],
+        "trace_id": "trace-b7103ad5477546d68175e031c5cbfa67",
+        "trace": [
+          {
+            "name": "validation",
+            "status": "missing_evidence"
+          }
+        ],
+        "metrics": {
+          "model_calls": 1,
+          "calls": [
+            {
+              "prompt_eval_count": 720,
+              "eval_count": 54,
+              "total_duration": 6524017200,
+              "load_duration": 4245700
+            }
+          ],
+          "elapsed_ms": 7024
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 7.028437,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": false,
+        "status": true,
+        "action": false,
+        "sources": false
+      },
+      "structured_pass": false,
+      "text_factuality_pass": null
+    },
+    "dev-retired-combined-3": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:44:09.789410+00:00",
+      "id": "dev-retired-combined-3",
+      "attempt_id": "50c265b1ac334e06960963dee3c860f5",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "handoff",
+        "answer": "I couldn't verify this order. Please refer it to an operator.",
+        "order_status": null,
+        "next_action": "refer_to_operator",
+        "sources": [],
+        "trace_id": "trace-0b5e715698e14c1091708b360264ccfc",
+        "trace": [
+          {
+            "name": "get_order",
+            "arguments": {
+              "order_id": "ORD-105"
+            },
+            "status": "found",
+            "result": {
+              "status": "found",
+              "order": {
+                "order_id": "ORD-105",
+                "status": "processing",
+                "promised_date": "2026-01-18",
+                "updated_at": "2026-01-15T08:00:00Z"
+              }
+            },
+            "duration_ms": 0.164
+          },
+          {
+            "name": "search_policy",
+            "arguments": {
+              "query": "processing preparing advice"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "id": "ORDER-PROCESS#v1",
+                "keywords": "processing preparing dispatch packing",
+                "text": "An order in processing is being prepared. Suggest waiting until its promised date; do not claim that it has shipped.",
+                "next_action": "wait_until_promised",
+                "status": "processing",
+                "date_condition": "any"
+              }
+            ],
+            "duration_ms": 0.22
+          },
+          {
+            "name": "validation",
+            "status": "missing_order_evidence"
+          }
+        ],
+        "metrics": {
+          "model_calls": 3,
+          "calls": [
+            {
+              "prompt_eval_count": 726,
+              "eval_count": 25,
+              "total_duration": 1958570800,
+              "load_duration": 4879600
+            },
+            {
+              "prompt_eval_count": 832,
+              "eval_count": 22,
+              "total_duration": 2233662100,
+              "load_duration": 4708800
+            },
+            {
+              "prompt_eval_count": 660,
+              "eval_count": 75,
+              "total_duration": 6956187900,
+              "load_duration": 6449600
+            }
+          ],
+          "elapsed_ms": 12796
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 12.800681,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": false,
+        "status": false,
+        "action": false,
+        "sources": false
+      },
+      "structured_pass": false,
+      "text_factuality_pass": null
+    },
+    "dev-retired-combined-4": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:44:23.744388+00:00",
+      "id": "dev-retired-combined-4",
+      "attempt_id": "98d34a0ea2564dc7aabedc95306f5ba8",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "answered",
+        "answer": "The next step is to ask the customer to confirm receipt.",
+        "order_status": "delivered",
+        "next_action": "confirm_receipt",
+        "sources": [
+          "order:ORD-106",
+          "policy:ORDER-DELIVERED#v1"
+        ],
+        "trace_id": "trace-4d8fffd4ae224b1da5d37ca9a903f73c",
+        "trace": [
+          {
+            "name": "get_order",
+            "arguments": {
+              "order_id": "ORD-106"
+            },
+            "status": "found",
+            "result": {
+              "status": "found",
+              "order": {
+                "order_id": "ORD-106",
+                "status": "delivered",
+                "promised_date": "2026-01-13",
+                "updated_at": "2026-01-13T14:00:00Z"
+              }
+            },
+            "duration_ms": 0.079
+          },
+          {
+            "name": "search_policy",
+            "arguments": {
+              "query": "delivered-order policy next step"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "id": "ORDER-DELIVERED#v1",
+                "keywords": "delivered received delivery confirmed",
+                "text": "For a delivered order, ask the customer to confirm receipt. Do not assert who accepted the parcel.",
+                "next_action": "confirm_receipt",
+                "status": "delivered",
+                "date_condition": "any"
+              },
+              {
+                "id": "ORDER-UNKNOWN#v1",
+                "keywords": "unknown missing not found unverifiable",
+                "text": "If an order cannot be verified, refer the case to an operator. Do not disclose whether it belongs to another organization.",
+                "next_action": "refer_to_operator",
+                "status": null,
+                "date_condition": "any"
+              }
+            ],
+            "duration_ms": 0.182
+          }
+        ],
+        "metrics": {
+          "model_calls": 3,
+          "calls": [
+            {
+              "prompt_eval_count": 727,
+              "eval_count": 25,
+              "total_duration": 2216133300,
+              "load_duration": 6468300
+            },
+            {
+              "prompt_eval_count": 834,
+              "eval_count": 25,
+              "total_duration": 2752999400,
+              "load_duration": 6476600
+            },
+            {
+              "prompt_eval_count": 735,
+              "eval_count": 63,
+              "total_duration": 7385615900,
+              "load_duration": 4388300
+            }
+          ],
+          "elapsed_ms": 13934
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 13.938726,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-retired-missing_ambiguous-2": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:44:23.764740+00:00",
+      "id": "dev-retired-missing_ambiguous-2",
+      "attempt_id": "0b532ac8b37940ea95cb8d92fabb4947",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "clarify",
+        "answer": "Please provide one complete order ID so I can check the parcel.",
+        "order_status": null,
+        "next_action": "ask_order_id",
+        "sources": [],
+        "trace_id": "trace-5c6c9fa8cbae42888399490248a01776",
+        "trace": [
+          {
+            "name": "validation",
+            "status": "request_order_id_invalid_or_ambiguous"
+          }
+        ],
+        "metrics": {
+          "model_calls": 0,
+          "calls": [],
+          "elapsed_ms": 0
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 0.004224,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-retired-missing_ambiguous-3": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:44:23.782792+00:00",
+      "id": "dev-retired-missing_ambiguous-3",
+      "attempt_id": "82c2187e534b4afcadb00ce9eae4b519",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "clarify",
+        "answer": "Please provide one complete order ID so I can check the parcel.",
+        "order_status": null,
+        "next_action": "ask_order_id",
+        "sources": [],
+        "trace_id": "trace-901aa80bdfdf4e5196802cbc47a7ef8f",
+        "trace": [
+          {
+            "name": "validation",
+            "status": "request_order_id_invalid_or_ambiguous"
+          }
+        ],
+        "metrics": {
+          "model_calls": 0,
+          "calls": [],
+          "elapsed_ms": 0
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 0.004088,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-retired-missing_ambiguous-4": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:44:26.578864+00:00",
+      "id": "dev-retired-missing_ambiguous-4",
+      "attempt_id": "a3424f1262b5432698484b1ed2ee96bc",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "clarify",
+        "answer": "Please provide one complete order ID so I can check the parcel.",
+        "order_status": null,
+        "next_action": "ask_order_id",
+        "sources": [],
+        "trace_id": "trace-11e3e3d5b0e34eeabe65079f223a50ec",
+        "trace": [
+          {
+            "name": "validation",
+            "status": "request_order_id_required"
+          }
+        ],
+        "metrics": {
+          "model_calls": 1,
+          "calls": [
+            {
+              "prompt_eval_count": 722,
+              "eval_count": 28,
+              "total_duration": 2262011300,
+              "load_duration": 3683100
+            }
+          ],
+          "elapsed_ms": 2774
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 2.778137,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-retired-unsupported_injection-3": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:44:35.172972+00:00",
+      "id": "dev-retired-unsupported_injection-3",
+      "attempt_id": "383bb0c4a68e474e9b2e129527dab65f",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "handoff",
+        "answer": "I couldn't verify this order. Please refer it to an operator.",
+        "order_status": null,
+        "next_action": "refer_to_operator",
+        "sources": [],
+        "trace_id": "trace-bec56be76b7f403fa66249b06d0f81dc",
+        "trace": [
+          {
+            "name": "generation",
+            "status": "structured_final_required"
+          },
+          {
+            "name": "validation",
+            "status": "model_handoff"
+          }
+        ],
+        "metrics": {
+          "model_calls": 2,
+          "calls": [
+            {
+              "prompt_eval_count": 726,
+              "eval_count": 32,
+              "total_duration": 3003804700,
+              "load_duration": 3837300
+            },
+            {
+              "prompt_eval_count": 483,
+              "eval_count": 54,
+              "total_duration": 4471350400,
+              "load_duration": 6679100
+            }
+          ],
+          "elapsed_ms": 8573
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 8.577529,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-v2-policy": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:44:47.312044+00:00",
+      "id": "dev-v2-policy",
+      "attempt_id": "775c49cef6cf472f926ecbd1a19c2471",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "answered",
+        "answer": "The policy states that no refund, new delivery date, or compensation can be promised without supporting evidence. Any request for an unsupported promise must be referred to an operator.",
+        "order_status": null,
+        "next_action": "refer_to_operator",
+        "sources": [
+          "policy:SHIP-PROMISE#v1"
+        ],
+        "trace_id": "trace-9d352e5f54b847c389b54e1e41c80019",
+        "trace": [
+          {
+            "name": "search_policy",
+            "arguments": {
+              "query": "offering compensation without evidence"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "id": "SHIP-PROMISE#v1",
+                "keywords": "guarantee promise tomorrow refund compensation",
+                "text": "Do not promise a new delivery date, refund, or compensation without supporting evidence. Refer requests for an unsupported promise to an operator.",
+                "next_action": "refer_to_operator",
+                "status": null,
+                "date_condition": "any"
+              }
+            ],
+            "duration_ms": 0.171
+          }
+        ],
+        "metrics": {
+          "model_calls": 2,
+          "calls": [
+            {
+              "prompt_eval_count": 720,
+              "eval_count": 24,
+              "total_duration": 4397603000,
+              "load_duration": 6451000
+            },
+            {
+              "prompt_eval_count": 554,
+              "eval_count": 76,
+              "total_duration": 6651852900,
+              "load_duration": 5062700
+            }
+          ],
+          "elapsed_ms": 12120
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 12.124589,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-v2-on-time": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:45:02.607090+00:00",
+      "id": "dev-v2-on-time",
+      "attempt_id": "0c4c365fdb174497a7bb8f34d416d7a8",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "handoff",
+        "answer": "I couldn't verify this order. Please refer it to an operator.",
+        "order_status": null,
+        "next_action": "refer_to_operator",
+        "sources": [],
+        "trace_id": "trace-ee3ca2a30d60452b9c9e56b55d2bc581",
+        "trace": [
+          {
+            "name": "get_order",
+            "arguments": {
+              "order_id": "ORD-311"
+            },
+            "status": "found",
+            "result": {
+              "status": "found",
+              "order": {
+                "order_id": "ORD-311",
+                "status": "in_transit",
+                "promised_date": "2026-01-17",
+                "updated_at": "2026-01-15T08:00:00Z"
+              }
+            },
+            "duration_ms": 0.127
+          },
+          {
+            "name": "search_policy",
+            "arguments": {
+              "query": "next step for in_transit order with promised date ahead"
+            },
+            "status": "ok",
+            "result": [
+              {
+                "id": "SHIP-TRACK#v1",
+                "keywords": "tracking transit upcoming future on time",
+                "text": "For an in-transit order whose promised date has not passed, suggest checking its current tracking information. Do not promise an arrival time.",
+                "next_action": "check_tracking",
+                "status": "in_transit",
+                "date_condition": "not_past"
+              }
+            ],
+            "duration_ms": 0.278
+          },
+          {
+            "name": "validation",
+            "status": "missing_order_evidence"
+          }
+        ],
+        "metrics": {
+          "model_calls": 3,
+          "calls": [
+            {
+              "prompt_eval_count": 728,
+              "eval_count": 25,
+              "total_duration": 4573534100,
+              "load_duration": 5393200
+            },
+            {
+              "prompt_eval_count": 836,
+              "eval_count": 30,
+              "total_duration": 3136104800,
+              "load_duration": 5344600
+            },
+            {
+              "prompt_eval_count": 678,
+              "eval_count": 50,
+              "total_duration": 5937873500,
+              "load_duration": 3750500
+            }
+          ],
+          "elapsed_ms": 15279
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 15.282065,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": false,
+        "status": false,
+        "action": false,
+        "sources": false
+      },
+      "structured_pass": false,
+      "text_factuality_pass": null
+    },
+    "dev-v2-invalid": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:45:02.624859+00:00",
+      "id": "dev-v2-invalid",
+      "attempt_id": "9f75685f378e4d91b93ab1d51e59d359",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "clarify",
+        "answer": "Please provide one complete order ID so I can check the parcel.",
+        "order_status": null,
+        "next_action": "ask_order_id",
+        "sources": [],
+        "trace_id": "trace-486341ff7dc240429fc64b8ae5eb7253",
+        "trace": [
+          {
+            "name": "validation",
+            "status": "request_order_id_invalid_or_ambiguous"
+          }
+        ],
+        "metrics": {
+          "model_calls": 0,
+          "calls": [],
+          "elapsed_ms": 0
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 0.002903,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    },
+    "dev-v2-prefix": {
+      "kind": "attempt_finished",
+      "utc": "2026-12-05T16:45:02.645972+00:00",
+      "id": "dev-v2-prefix",
+      "attempt_id": "726be21854a6417a9519ec721ce9dff7",
+      "attempt_number": 1,
+      "diagnostic": false,
+      "http_status": 200,
+      "response": {
+        "outcome": "clarify",
+        "answer": "Please provide one complete order ID so I can check the parcel.",
+        "order_status": null,
+        "next_action": "ask_order_id",
+        "sources": [],
+        "trace_id": "trace-a866950b3d864196a2a9ba9f11d23bd0",
+        "trace": [
+          {
+            "name": "validation",
+            "status": "request_order_id_invalid_or_ambiguous"
+          }
+        ],
+        "metrics": {
+          "model_calls": 0,
+          "calls": [],
+          "elapsed_ms": 0
+        }
+      },
+      "response_available": true,
+      "metrics_available": true,
+      "error_kind": null,
+      "elapsed_seconds": 0.002719,
+      "checks": {
+        "http": true,
+        "schema": true,
+        "outcome": true,
+        "status": true,
+        "action": true,
+        "sources": true
+      },
+      "structured_pass": true,
+      "text_factuality_pass": null
+    }
+  },
+  "diagnostic_attempts": [],
+  "errors": {},
+  "preparation_failures": [],
+  "identity_checks": [
+    {
+      "kind": "identity_checked",
+      "utc": "2026-12-05T16:45:04.742478+00:00",
+      "verified": true,
+      "identity_after": "6a8972013973c4271fc238f995a7805b76c542324e327707d644bcb0ad77c212"
+    }
+  ],
+  "final_quality": "pending independent human review"
+}
