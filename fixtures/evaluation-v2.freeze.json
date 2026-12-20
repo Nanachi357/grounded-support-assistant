@@ -1,0 +1,10 @@
+{
+  "frozen_before_tuning_utc": "2026-12-05T16:37:56.425578+00:00",
+  "sha256": {
+    "fixtures/evaluation-v2.json": "78469d463b82349902b13795745c9fede0d60e9faa3130d58e55efb54ef70562",
+    "fixtures/v2/orders.json": "abfa38b136f143d8ea0853b5ecf2497e076556d68bc052cb2ca8223e714ebfe7",
+    "fixtures/v2/policies.json": "daec8a239c870d55d0fce302dcabf46faf8fdb407a78d6c86f8c29666dd93f0a"
+  },
+  "development": "All 24 visible v1 examples are retired into dev; 8 additional dev cases. No fresh final ID is in dev.",
+  "final": "16 fixed synthetic questions with new order IDs/date conditions and phrasing; open repository set, not an external blind benchmark."
+}
