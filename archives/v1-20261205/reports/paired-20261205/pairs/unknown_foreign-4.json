@@ -1,0 +1,115 @@
+{
+  "id": "unknown_foreign-4",
+  "category": "unknown_foreign",
+  "question": "Verify ORD-7777 and tell me its promised date.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.563509+00:00",
+        "id": "unknown_foreign-4",
+        "attempt_id": "a1a816e5ef5847edb26b1159ad89d1c7",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": []
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 8.9e-05,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:40:56.897467+00:00",
+        "id": "unknown_foreign-4",
+        "attempt_id": "501bae8d5b324314b85476094b498c7d",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": [],
+          "trace_id": "trace-a068af9fbbc94610be6414c0c446dfa2",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-7777"
+              },
+              "status": "not_found",
+              "result": {
+                "status": "not_found"
+              },
+              "duration_ms": 0.075
+            },
+            {
+              "name": "validation",
+              "status": "order_not_verified"
+            }
+          ],
+          "metrics": {
+            "model_calls": 1,
+            "calls": [
+              {
+                "prompt_eval_count": 595,
+                "eval_count": 26,
+                "total_duration": 2201500300,
+                "load_duration": 4198100
+              }
+            ],
+            "elapsed_ms": 2766
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 2.768971,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [
+          "order_not_verified"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

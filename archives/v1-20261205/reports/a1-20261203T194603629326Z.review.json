@@ -1,0 +1,6 @@
+{
+  "report": "a1-20261203T194603629326Z.json",
+  "reviewer": "Codex agent; not an independent human reviewer",
+  "text_factuality_pass": true,
+  "reason": "The successful order read reports in_transit and promised_date 2026-01-14, before demo time 2026-01-15. Retrieved SHIP-LATE#v1 permits offer_review. The short reply states those facts and makes no new arrival promise, refund claim, or unsupported citation."
+}

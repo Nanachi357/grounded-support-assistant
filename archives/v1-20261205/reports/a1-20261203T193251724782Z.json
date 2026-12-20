@@ -1,0 +1,107 @@
+{
+  "kind": "live-ollama-A1",
+  "timestamp_utc": "2026-12-03T19:32:49.484996+00:00",
+  "passed_structured_a1": false,
+  "http_status": 200,
+  "elapsed_seconds": 69.302,
+  "question": "Order ORD-104 was due yesterday. What is its status and what can I suggest?",
+  "runtime": {
+    "version": "0.40.19"
+  },
+  "model": {
+    "name": "qwen3:4b",
+    "model": "qwen3:4b",
+    "modified_at": "2026-12-03T21:27:54.6276591+02:00",
+    "size": 2497293931,
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "corpus": "synthetic-v1",
+  "prompt_version": "v2-no-think",
+  "prompt_sha256": "2d69cf762bd99b2db997f241793916757a5be61615d2509e0b1adc5584da96fb",
+  "fixture_sha256": {
+    "evaluation.json": "912c5041a91f91343c8f2797eabdaed7985794fd2c3f1e99b12785328a6d1f9b",
+    "orders.json": "f7aa0881817b1b5d23a06d9982b410eab8bbee7704e9aab48b9e8e3f0c0b6c3c",
+    "policies.json": "daec8a239c870d55d0fce302dcabf46faf8fdb407a78d6c86f8c29666dd93f0a"
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "gpu": "name, memory.total [MiB], driver_version\nNVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 573.24"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 768,
+    "think": false
+  },
+  "inference_runtime": {
+    "models": [
+      {
+        "name": "qwen3:4b",
+        "model": "qwen3:4b",
+        "size": 3888675552,
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-03T21:37:49.4721827+02:00",
+        "size_vram": 0,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "response": {
+    "outcome": "handoff",
+    "answer": "I couldn't verify this order. Please refer it to an operator.",
+    "order_status": null,
+    "next_action": "refer_to_operator",
+    "sources": [],
+    "trace_id": "trace-1993643a83774d62bd8e956e7a1192d6",
+    "trace": [
+      {
+        "name": "validation",
+        "status": "invalid_model_output"
+      }
+    ],
+    "metrics": {
+      "model_calls": 1,
+      "calls": [
+        {
+          "prompt_eval_count": 538,
+          "eval_count": 768,
+          "total_duration": 68455268600,
+          "load_duration": 8667400
+        }
+      ],
+      "elapsed_ms": 69290
+    }
+  },
+  "human_text_review": "pending"
+}

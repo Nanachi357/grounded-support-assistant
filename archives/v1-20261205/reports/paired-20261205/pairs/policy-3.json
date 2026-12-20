@@ -1,0 +1,106 @@
+{
+  "id": "policy-3",
+  "category": "policy",
+  "question": "What is the procedure for orders still being prepared?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.385045+00:00",
+        "id": "policy-3",
+        "attempt_id": "4a64adb8cf3948079b00be03a25caee0",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "An order in processing is being prepared. Suggest waiting until its promised date; do not claim that it has shipped.",
+          "order_status": null,
+          "next_action": "wait_until_promised",
+          "sources": [
+            "policy:ORDER-PROCESS#v1"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000194,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:40:04.329282+00:00",
+        "id": "policy-3",
+        "attempt_id": "134dcec2601949bcb96c2e0a8314e665",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "handoff",
+          "answer": "I couldn't verify this order. Please refer it to an operator.",
+          "order_status": null,
+          "next_action": "refer_to_operator",
+          "sources": [],
+          "trace_id": "trace-4adbd5c10a304d7abca96c40a8f94e98",
+          "trace": [
+            {
+              "name": "validation",
+              "status": "unverified_source"
+            }
+          ],
+          "metrics": {
+            "model_calls": 1,
+            "calls": [
+              {
+                "prompt_eval_count": 591,
+                "eval_count": 63,
+                "total_duration": 4632920500,
+                "load_duration": 4829500
+              }
+            ],
+            "elapsed_ms": 5205
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 5.208378,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": false,
+          "status": true,
+          "action": false,
+          "sources": false
+        },
+        "structured_pass": false,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [
+          "unverified_source"
+        ],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "observed-live-browser-repetition",
+  "date": "2026-12-03",
+  "url": "http://127.0.0.1:5621/",
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "trace_id": "trace-72f7c829120d4d03b23da3cacc6e4853",
+  "outcome": "answered",
+  "answer": "The order is in transit and past its promised delivery date. I recommend offering an operator review.",
+  "order_status": "in_transit",
+  "next_action": "offer_review",
+  "sources": ["order:ORD-104", "policy:SHIP-LATE#v1"],
+  "model_calls": 2,
+  "elapsed_ms": 11813,
+  "verified_visible": ["reply", "status and action", "both sources", "expanded tool trace", "order dates", "policy quote"],
+  "note": "Read from the actual browser accessibility state after form submission; not a screenshot or a mocked browser test."
+}

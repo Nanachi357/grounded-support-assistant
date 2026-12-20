@@ -1,0 +1,169 @@
+{
+  "kind": "live-ollama-A1",
+  "timestamp_utc": "2026-12-03T19:49:25.858366+00:00",
+  "passed_structured_a1": true,
+  "http_status": 200,
+  "elapsed_seconds": 35.473,
+  "question": "Order ORD-104 was due yesterday. What is its status and what can I suggest?",
+  "runtime": {
+    "version": "0.40.19"
+  },
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "modified_at": "2026-12-03T21:48:33.2529261+02:00",
+    "size": 2497293803,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "corpus": "synthetic-v1",
+  "prompt_version": "v4-thinking-budget",
+  "prompt_sha256": "52987dac39b437da517cd62763ddb0e0f4eb8a66e88ecf155f86560978f6e5a4",
+  "fixture_sha256": {
+    "evaluation.json": "912c5041a91f91343c8f2797eabdaed7985794fd2c3f1e99b12785328a6d1f9b",
+    "orders.json": "f7aa0881817b1b5d23a06d9982b410eab8bbee7704e9aab48b9e8e3f0c0b6c3c",
+    "policies.json": "daec8a239c870d55d0fce302dcabf46faf8fdb407a78d6c86f8c29666dd93f0a"
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "gpu": "name, memory.total [MiB], driver_version\nNVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 573.24"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 768,
+    "num_gpu": 0,
+    "think": null
+  },
+  "server_deadline_seconds": 120.0,
+  "inference_runtime": {
+    "models": [
+      {
+        "name": "qwen3:4b-instruct-2507-q4_K_M",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "size": 3186108660,
+        "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-03T21:54:25.8433352+02:00",
+        "size_vram": 0,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      },
+      {
+        "name": "qwen3:4b",
+        "model": "qwen3:4b",
+        "size": 3186108660,
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-03T21:51:01.4111387+02:00",
+        "size_vram": 0,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "response": {
+    "outcome": "answered",
+    "answer": "The order is in transit and past its promised delivery date. I recommend offering an operator review.",
+    "order_status": "in_transit",
+    "next_action": "offer_review",
+    "sources": [
+      "order:ORD-104",
+      "policy:SHIP-LATE#v1"
+    ],
+    "trace_id": "trace-932b3042b5b142b18ba44dbbe2c5247d",
+    "trace": [
+      {
+        "name": "get_order",
+        "arguments": {
+          "order_id": "ORD-104"
+        },
+        "status": "found",
+        "result": {
+          "status": "found",
+          "order": {
+            "order_id": "ORD-104",
+            "status": "in_transit",
+            "promised_date": "2026-01-14",
+            "updated_at": "2026-01-15T09:00:00Z"
+          }
+        },
+        "duration_ms": 3.154
+      },
+      {
+        "name": "search_policy",
+        "arguments": {
+          "query": "late overdue shipment status and advice"
+        },
+        "status": "ok",
+        "result": [
+          {
+            "id": "SHIP-LATE#v1",
+            "keywords": "late overdue delayed missed yesterday transit delivery",
+            "text": "If an in-transit order has passed its promised delivery date, you may offer an operator review. This does not establish a new delivery date.",
+            "next_action": "offer_review",
+            "status": "in_transit",
+            "date_condition": "past"
+          }
+        ],
+        "duration_ms": 5.169
+      }
+    ],
+    "metrics": {
+      "model_calls": 2,
+      "calls": [
+        {
+          "prompt_eval_count": 601,
+          "eval_count": 50,
+          "total_duration": 23967864900,
+          "load_duration": 10049125000
+        },
+        {
+          "prompt_eval_count": 540,
+          "eval_count": 69,
+          "total_duration": 9783019400,
+          "load_duration": 11365300
+        }
+      ],
+      "elapsed_ms": 35463
+    }
+  },
+  "human_text_review": "pending"
+}

@@ -1,0 +1,27 @@
+{
+  "tag": "qwen3:4b",
+  "thinking": {
+    "values": [
+      true
+    ],
+    "default": true
+  },
+  "template_source": "go_template",
+  "weight_metadata": {
+    "general.architecture": "qwen3",
+    "general.basename": "Qwen3",
+    "general.file_type": 15,
+    "general.finetune": "Thinking",
+    "general.license": "apache-2.0",
+    "general.license.link": "https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507/blob/main/LICENSE",
+    "general.parameter_count": 4022468096,
+    "general.quantization_version": 2,
+    "general.size_label": "4B",
+    "general.tags": [
+      "text-generation"
+    ],
+    "general.type": "model",
+    "general.version": "2507"
+  },
+  "note": "Initial experiments assumed a switchable thinking model. Runtime metadata identifies Thinking-2507 with only think=true. Failed attempts are retained separately."
+}

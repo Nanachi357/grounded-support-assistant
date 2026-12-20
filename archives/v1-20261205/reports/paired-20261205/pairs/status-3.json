@@ -1,0 +1,125 @@
+{
+  "id": "status-3",
+  "category": "status",
+  "question": "Tell me the current status of ORD-105.",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.330245+00:00",
+        "id": "status-3",
+        "attempt_id": "408b2d8b47744b5095b19798da297674",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "ORD-105 is processing.",
+          "order_status": "processing",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-105"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.000245,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:40.170182+00:00",
+        "id": "status-3",
+        "attempt_id": "09b8eb344d6448c2b2483bf94d82f33e",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "The order is currently processing.",
+          "order_status": "processing",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-105"
+          ],
+          "trace_id": "trace-929388dd22e044e69b4652d8fb7f868f",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-105"
+              },
+              "status": "found",
+              "result": {
+                "status": "found",
+                "order": {
+                  "order_id": "ORD-105",
+                  "status": "processing",
+                  "promised_date": "2026-01-18",
+                  "updated_at": "2026-01-15T08:00:00Z"
+                }
+              },
+              "duration_ms": 0.071
+            }
+          ],
+          "metrics": {
+            "model_calls": 2,
+            "calls": [
+              {
+                "prompt_eval_count": 593,
+                "eval_count": 25,
+                "total_duration": 1868881000,
+                "load_duration": 4039300
+              },
+              {
+                "prompt_eval_count": 699,
+                "eval_count": 43,
+                "total_duration": 3762232300,
+                "load_duration": 6985300
+              }
+            ],
+            "elapsed_ms": 6607
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 6.615354,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

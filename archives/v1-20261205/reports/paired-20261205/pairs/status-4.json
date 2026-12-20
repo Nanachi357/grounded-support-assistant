@@ -1,0 +1,125 @@
+{
+  "id": "status-4",
+  "category": "status",
+  "question": "Is ORD-106 delivered?",
+  "methods": {
+    "baseline": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:30.346777+00:00",
+        "id": "status-4",
+        "attempt_id": "733817c13e8a469d903a94c79393f784",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "ORD-106 is delivered.",
+          "order_status": "delivered",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-106"
+          ]
+        },
+        "response_available": true,
+        "metrics_available": false,
+        "error_kind": null,
+        "elapsed_seconds": 0.00011,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    },
+    "live": {
+      "attempt": {
+        "kind": "attempt_finished",
+        "utc": "2026-12-05T14:39:47.462739+00:00",
+        "id": "status-4",
+        "attempt_id": "e64b46507c3148f4a54f738376ea439f",
+        "attempt_number": 1,
+        "diagnostic": false,
+        "http_status": 200,
+        "response": {
+          "outcome": "answered",
+          "answer": "Yes, ORD-106 is delivered.",
+          "order_status": "delivered",
+          "next_action": "none",
+          "sources": [
+            "order:ORD-106"
+          ],
+          "trace_id": "trace-976f3787056c40dc899f25e6bff63038",
+          "trace": [
+            {
+              "name": "get_order",
+              "arguments": {
+                "order_id": "ORD-106"
+              },
+              "status": "found",
+              "result": {
+                "status": "found",
+                "order": {
+                  "order_id": "ORD-106",
+                  "status": "delivered",
+                  "promised_date": "2026-01-13",
+                  "updated_at": "2026-01-13T14:00:00Z"
+                }
+              },
+              "duration_ms": 0.061
+            }
+          ],
+          "metrics": {
+            "model_calls": 2,
+            "calls": [
+              {
+                "prompt_eval_count": 589,
+                "eval_count": 25,
+                "total_duration": 1900069400,
+                "load_duration": 5196400
+              },
+              {
+                "prompt_eval_count": 696,
+                "eval_count": 48,
+                "total_duration": 4294417400,
+                "load_duration": 4323800
+              }
+            ],
+            "elapsed_ms": 7268
+          }
+        },
+        "response_available": true,
+        "metrics_available": true,
+        "error_kind": null,
+        "elapsed_seconds": 7.273669,
+        "checks": {
+          "http": true,
+          "schema": true,
+          "outcome": true,
+          "status": true,
+          "action": true,
+          "sources": true
+        },
+        "structured_pass": true,
+        "text_factuality_pass": null
+      },
+      "audit": {
+        "explicit_evidence_violations": [],
+        "human_review_flags": [],
+        "server_validation_reasons": [],
+        "semantic_factuality": "pending independent human review"
+      }
+    }
+  }
+}

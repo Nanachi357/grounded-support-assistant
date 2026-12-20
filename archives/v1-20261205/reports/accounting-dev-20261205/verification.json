@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-05T15:08:03.646631+00:00",
+  "pre_final_validation": "31 tests passed before final; real runtime-off CLI preparation failures and real A1 smoke retained in this directory",
+  "final_offline_suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "31",
+    "time": "6.568",
+    "timestamp": "2026-12-05T17:02:41.841270+02:00",
+    "hostname": "REDACTED"
+  },
+  "junit": "../paired-20261205/offline-tests.xml",
+  "output": "../paired-20261205/offline-tests.txt",
+  "cases": [
+    "test_unavailable_runtime_before_metadata_is_durable",
+    "test_missing_model_separate_from_environment_failure",
+    "test_response_failures_keep_status_and_denominator[503-application_503-503]",
+    "test_response_failures_keep_status_and_denominator[json-response_decode_error-200]",
+    "test_response_failures_keep_status_and_denominator[shape-response_format_error-200]",
+    "test_response_failures_keep_status_and_denominator[timeout-client_timeout-None]",
+    "test_response_failures_keep_status_and_denominator[receive-response_transport_error-None]",
+    "test_interrupt_resume_and_diagnostic_repeat_preserve_first",
+    "test_completed_failure_retry_never_replaces_score",
+    "test_optional_diagnostics_cannot_erase_answer",
+    "test_smoke_cli_saves_run_even_when_api_unavailable",
+    "test_hard_process_kill_leaves_unknown_attempt",
+    "test_resume_rejects_changed_configuration"
+  ],
+  "remaining": "Independent human response factuality is not an offline-test result."
+}
